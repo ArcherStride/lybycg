@@ -1,0 +1,13 @@
+@import "./base.css";
+@import "./detailsCard.css";
+
+/* The details window: a calm peek at one address, in the middle of the
+   screen. Graphite like the lookalike window, so the two read as one
+   family, but with the brand's blue where that one is red: this is
+   information, not a warning. Its look is in detailsCard.css; the window
+   follows the page's height (see details.ts), so nothing here stretches. */
+
+/* Under the body too, so a resize never shows the webview's own colour. */
+html {
+  background: #141b23;
+}

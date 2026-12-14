@@ -1,0 +1,1130 @@
+/* 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh */
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  /* No rubber-band at the edges (a touchpad would pull the whole window,
+     title bar and all): a Windows app does not bounce. */
+  overscroll-behavior: none;
+}
+
+/* During a window's entrance (motion.ts settling()). */
+html.entering,
+html.entering body {
+  overflow: hidden;
+}
+
+body {
+  background: var(--surface);
+  /* Native checkboxes, radios and sliders take the brand colour. */
+  accent-color: var(--brand-strong);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Headlines: Bricolage, a little narrower, as on the site. */
+h1,
+.display {
+  font-family: var(--font-display);
+  font-weight: 680;
+  font-stretch: 88%;
+  letter-spacing: -0.02em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Addresses: full, monospace, groups of 4. */
+.addr {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  letter-spacing: 0.01em;
+  word-spacing: 0.15em;
+  overflow-wrap: anywhere;
+}
+
+.addr .same {
+  color: var(--ink-2);
+}
+
+.addr .diff {
+  color: var(--look);
+  background: var(--look-soft);
+  font-weight: 600;
+  border-radius: 2px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+/* On-chain fact line (network on only). */
+.onchain {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.onchain .icon {
+  flex: none;
+}
+
+.onchain .t {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.onchain[hidden] {
+  display: none;
+}
+
+.onchain.pending {
+  opacity: 0.7;
+}
+
+.onchain.unused {
+  color: var(--new);
+  font-weight: 600;
+}
+
+.onchain.error {
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+/* State chip: symbol + word, colour is a third cue, never the only one. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid currentColor;
+}
+
+.s-mine,
+.s-team,
+.s-contact {
+  color: var(--mine);
+}
+.s-public {
+  color: var(--brand);
+}
+.s-seen {
+  color: var(--ink-2);
+}
+.s-new {
+  color: var(--new);
+}
+.s-lookalike {
+  color: var(--look);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-card);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn:hover {
+  background: var(--surface-raised);
+}
+
+/* The one action per screen: full brand blue, white text, both themes. */
+.btn.primary {
+  background: var(--brand-strong);
+  border-color: var(--brand-strong);
+  color: var(--on-brand);
+  font-weight: 600;
+}
+
+.btn.primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--brand);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-sunken);
+  transition:
+    border-color 140ms,
+    background 140ms,
+    box-shadow 140ms;
+}
+
+input[type="text"]:hover,
+input[type="password"]:hover,
+input[type="number"]:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--line-strong);
+}
+
+/* Focus: the border takes the brand colour and thickens inward, and the
+   field stays a field: sunk, with a trace of blue, never the colour of the
+   card around it. No outline on top of the border, and nothing outside the
+   field to be cut off. */
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: var(--field-focus);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+/* Drop-down (dropdown.ts): a button that looks like the fields around it,
+   with room on the right for its chevron, and a raised list. */
+.dropdown {
+  position: relative;
+  min-width: 0;
+}
+
+.dd-button {
+  width: 100%;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-sunken);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 140ms,
+    background 140ms,
+    box-shadow 140ms;
+}
+
+.dd-button:hover {
+  border-color: var(--line-strong);
+}
+
+.dd-button:focus-visible,
+.dd-button[aria-expanded="true"] {
+  outline: none;
+  border-color: var(--brand);
+  background: var(--field-focus);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+.dd-value {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.dd-value .icon {
+  color: var(--ink-2);
+}
+
+.dd-chevron {
+  flex: none;
+  margin-left: 4px;
+  color: var(--ink-2);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dd-button[aria-expanded="true"] .dd-chevron {
+  transform: rotate(180deg);
+}
+
+.dd-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  min-width: max(100%, 260px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--surface-pop);
+  box-shadow: var(--elev-pop);
+  transform-origin: 50% 0;
+}
+
+.dropdown.up .dd-list {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: 50% 100%;
+}
+
+.dropdown.end .dd-list {
+  left: auto;
+  right: 0;
+}
+
+.dd-list[hidden] {
+  display: none;
+}
+
+.dd-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.dd-list li:hover,
+.dd-list li:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+.dd-ic {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink-2);
+}
+
+.dd-list li[aria-selected="true"] .dd-ic {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.dd-text {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+
+.dd-hint {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.dd-tick {
+  flex: none;
+  color: var(--brand);
+  visibility: hidden;
+}
+
+.dd-list li[aria-selected="true"] .dd-tick {
+  visibility: visible;
+}
+
+/* A slider in the brand's colours: a thin track, a white knob that lifts. */
+input[type="range"] {
+  appearance: none;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 4px var(--brand-strong),
+    0 2px 6px rgb(0 0 0 / 30%);
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+input[type="range"]:focus-visible {
+  outline: none;
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 4px var(--brand-strong),
+    0 0 0 8px color-mix(in srgb, var(--brand-strong) 30%, transparent);
+}
+
+/* Number fields: no spinner arrows; they are small and fiddly. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+::placeholder {
+  color: color-mix(in srgb, var(--ink-2) 75%, transparent);
+}
+
+/* Taller on demand, never shorter than two lines of text and its padding,
+   nor taller than half the window. */
+textarea {
+  resize: vertical;
+  min-height: calc(2lh + 20px);
+  max-height: 50vh;
+}
+
+/* Scrollbars: a thin rounded thumb, no arrows, no track. (The standard
+   scrollbar-color / scrollbar-width would switch these rules off in
+   Chromium, so only the -webkit- form is used.) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink-2) 45%, transparent);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--ink-2) 75%, transparent);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--brand);
+  background-clip: padding-box;
+}
+
+/* A small chip with an icon (chain, token, count), and the hairline that
+   separates pieces of a detail line. */
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 1px 8px 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.meta-chip:first-child {
+  margin-left: 0;
+}
+
+.sep {
+  display: inline-block;
+  width: 1px;
+  height: 0.85em;
+  margin: 0 8px;
+  background: currentColor;
+  opacity: 0.35;
+  vertical-align: -1px;
+}
+
+/* Keycaps for shortcuts, in every window. */
+.keycaps {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.keycaps kbd {
+  min-width: 26px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    0 2px 0 var(--line-strong);
+  transition:
+    background 160ms,
+    color 160ms,
+    box-shadow 160ms,
+    transform 160ms;
+}
+
+.btn .keycaps,
+.link .keycaps {
+  margin-left: 8px;
+}
+
+.btn.primary .keycaps kbd {
+  background: rgb(255 255 255 / 18%);
+  color: inherit;
+  box-shadow: none;
+}
+
+.link .keycaps kbd {
+  font-size: 10.5px;
+  padding: 1px 5px;
+}
+
+/* Kenning's right-click menu (contextMenu.ts). */
+.ctx-menu {
+  position: fixed;
+  z-index: 100;
+  min-width: 190px;
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--surface-pop);
+  box-shadow: var(--elev-pop);
+  transform-origin: 0 0;
+}
+
+.ctx-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.ctx-item .icon {
+  color: var(--ink-2);
+}
+
+.ctx-item:hover,
+.ctx-item:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.ctx-keys {
+  color: var(--ink-2);
+  font-size: 11.5px;
+}
+
+/* What is known about an address (facts.ts): label, value. */
+.fact-list {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 8px 14px;
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 13px;
+}
+
+.fact-list .chain {
+  display: contents;
+}
+
+.fact-list dt {
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+
+.fact-list dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* An EVM address on several networks: one line each, the name in a
+   column so the answers line up. */
+.fact-list .net-uses {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact-list .net-uses li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.fact-list .net-name {
+  color: var(--ink-2);
+}
+
+.fact-list .warn {
+  color: var(--new);
+  font-weight: 600;
+}
+
+.fact-list .pending {
+  opacity: 0.75;
+}
+
+/* A network's mark on its own colour, lit from the top like the tiles
+   (chainMarks.ts). Small ones, beside a name, get a smaller radius. */
+.chain-mark {
+  flex: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--mark-bg);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    inset 0 0 0 1px rgb(255 255 255 / 8%);
+}
+
+.chain-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.4;
+  vertical-align: -3px;
+  white-space: nowrap;
+}
+
+.chain-tag:first-child {
+  margin-left: 0;
+}
+
+/* A book entry's picture (emoji.ts): its artwork, or else the system's
+   emoji font. Apple's font comes first only for whoever has it installed. */
+.emoji {
+  flex: none;
+  display: inline-block;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  user-select: none;
+}
+
+img.emoji {
+  object-fit: contain;
+}
+
+/* A picture's tile, on the background chosen or picked to suit it. */
+.tint-red {
+  background: var(--tint-red);
+  color: var(--ink-2);
+}
+
+.tint-orange {
+  background: var(--tint-orange);
+  color: var(--ink-2);
+}
+
+.tint-yellow {
+  background: var(--tint-yellow);
+  color: var(--ink-2);
+}
+
+.tint-green {
+  background: var(--tint-green);
+  color: var(--ink-2);
+}
+
+.tint-teal {
+  background: var(--tint-teal);
+  color: var(--ink-2);
+}
+
+.tint-blue {
+  background: var(--tint-blue);
+  color: var(--ink-2);
+}
+
+.tint-purple {
+  background: var(--tint-purple);
+  color: var(--ink-2);
+}
+
+.tint-pink {
+  background: var(--tint-pink);
+  color: var(--ink-2);
+}
+
+.tint-gray {
+  background: var(--tint-gray);
+  color: var(--ink-2);
+}
+
+.tint-mist {
+  background: var(--tint-mist);
+  color: var(--ink-2);
+}
+
+.tint-slate {
+  background: var(--tint-slate);
+  color: var(--ink-2);
+}
+
+.tint-snow {
+  background: var(--tint-snow);
+  color: var(--ink-2);
+}
+
+.tint-night {
+  background: var(--tint-night);
+  color: var(--ink-2);
+}
+
+/* The picker: the tile as it will look and its backgrounds on top, the
+   emoji by kind below, scrolling, and the two ways out at the foot. */
+.emoji-pop {
+  width: min(352px, calc(100vw - 12px));
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.emoji-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.emoji-preview {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: background 160ms ease;
+}
+
+.emoji-tints {
+  min-width: 0;
+}
+
+.emoji-group-name {
+  margin: 0 0 6px;
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tint-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tint-swatch {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.tint-swatch:hover {
+  transform: scale(1.12);
+}
+
+.tint-swatch[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    0 0 0 2px var(--surface-pop),
+    0 0 0 4px var(--brand);
+}
+
+/* Auto: a pill with the colour it would choose now. */
+.tint-swatch.auto {
+  width: auto;
+  padding: 0 8px 0 22px;
+  position: relative;
+  background: var(--surface-sunken);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tint-swatch.auto::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--auto, var(--tint-gray));
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.tint-swatch.auto:hover {
+  transform: none;
+  color: var(--ink);
+}
+
+.emoji-scroll {
+  max-height: 290px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px 4px;
+}
+
+.emoji-group + .emoji-group {
+  margin-top: 10px;
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 38px);
+  gap: 2px;
+}
+
+.emoji-cell {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 120ms ease, transform 120ms ease;
+}
+
+.emoji-cell:hover,
+.emoji-cell:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.emoji-cell:active {
+  transform: scale(0.92);
+}
+
+.emoji-cell[aria-pressed="true"] {
+  background: var(--brand-soft);
+  box-shadow: inset 0 0 0 1.5px var(--brand);
+}
+
+.emoji-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.emoji-foot .spacer {
+  flex: 1;
+}
+
+/* Title bar (main and lookalike windows). */
+.titlebar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 4px 0 12px;
+  background: var(--surface-base);
+  border-bottom: 1px solid var(--line);
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    opacity 160ms,
+    background-color 500ms ease,
+    border-color 500ms ease;
+}
+
+/* The main window's: one surface with the sidebar under it, and the mark
+   and title over the sidebar's icons and labels. */
+.titlebar.tb-base {
+  padding-left: 19px;
+  border-bottom-color: transparent;
+}
+
+.titlebar.blurred .tb-mark,
+.titlebar.blurred .tb-sign,
+.titlebar.blurred .tb-title,
+.titlebar.blurred .tb-sub {
+  opacity: 0.55;
+}
+
+.tb-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+/* The title bar's sign: red in the lookalike window (its default), the
+   state's colour in the details window (--sign, details.css). */
+.tb-sign {
+  display: grid;
+  place-items: center;
+  color: var(--sign, var(--look));
+}
+
+/* Bricolage keeps a tall gap above its letters, so its line box sits the
+   letters high: trimmed to cap height and baseline, the letters themselves
+   centre on the icons beside them. */
+.tb-title {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+  text-box: trim-both cap alphabetic;
+}
+
+.tb-sub {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.tb-sub:not(:empty)::before {
+  content: "";
+  width: 1px;
+  height: 14px;
+  margin: 0 10px 0 2px;
+  background: var(--line-strong);
+}
+
+.tb-buttons {
+  display: flex;
+  gap: 2px;
+}
+
+.tb-btn {
+  width: 40px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background 120ms,
+    color 120ms;
+}
+
+.tb-btn:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.tb-btn:active {
+  transform: scale(0.94);
+}
+
+.tb-btn.close:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+
+.tb-btn:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Hover and press: eased, never a hard switch. Buttons brighten and
+   lift a pixel; pressing settles them back and slightly in. */
+.btn {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 220ms ease,
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-raised);
+  border-color: color-mix(in srgb, var(--ink) 22%, var(--surface-card));
+}
+
+.btn.primary:hover:not(:disabled) {
+  filter: none;
+  background: var(--brand-strong-hover);
+  border-color: var(--brand-strong-hover);
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--brand-strong) 90%, transparent);
+  transform: translateY(-1px);
+}
+
+/* Keyboard focus on a button: a soft ring with air, not a hard frame. */
+.btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand) 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* An icon-only button, square, quiet until pointed at. */
+.btn.icon-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.btn.icon-btn:hover:not(:disabled) {
+  background: var(--surface-raised);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 80ms;
+}
+
+.link {
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* A quiet link (Remove, Clear): grey until pointed at. */
+.link.muted {
+  color: var(--ink-2);
+}
+
+.link.muted:hover {
+  color: var(--ink);
+}
+
+.recorder {
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

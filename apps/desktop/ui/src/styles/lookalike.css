@@ -1,0 +1,15 @@
+@import "./base.css";
+@import "./lookCard.css";
+
+/* The one loud surface. It never shares colour, shape, place or motion with
+   the quiet badge, and its layout and entrance rotate between three
+   variants so it does not become routine (Anderson et al., CHI 2015).
+   Its look is in lookCard.css; here only the window around it. */
+
+/* Under the body too, so a resize never shows the webview's own colour. */
+html {
+  background: #141b23;
+}
+
+/* The window takes the page's height (lookalike.ts measures it), so
+   nothing here stretches to fill the window. */

@@ -1,0 +1,1837 @@
+/* 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh */
+/* First run. Copy on the left, a dark picture of the thing on the right.
+   The picture stays dark in both themes, like the brand's graphite. */
+
+main.onboarding {
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ob {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  padding: 20px 32px 22px;
+}
+
+.ob-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.ob-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 16px;
+}
+
+.ob-brand img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.ob-count {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ob-progress {
+  grid-column: 1 / -1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.ob-progress span {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.ob-stage {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  overflow: hidden;
+  /* Room for rings drawn outside an edge (a chosen card, a focus outline)
+     without moving the content: the clip reaches 6px further out. */
+  padding-inline: 6px;
+  margin-inline: -6px;
+}
+
+.ob-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  min-height: 0;
+}
+
+.ob-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ob-copy h1 {
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.ob-copy p {
+  margin: 0;
+}
+
+.ob-copy .lead {
+  font-size: 15px;
+  color: var(--ink-2);
+  max-width: 34em;
+}
+
+.small {
+  font-size: 12.5px;
+}
+
+.ob-visual {
+  --v-bg: #16202a;
+  --v-bg-2: #1f2b38;
+  --v-ink: #e6edf3;
+  --v-ink-2: #9fb0c0;
+  --v-line: #2d3b4a;
+  --v-look: #ff8f8f;
+  --v-look-soft: rgb(255 123 123 / 16%);
+  --v-mine: #5ad07a;
+  /* Theme tokens used inside resolve to their dark values. */
+  color-scheme: dark;
+  position: relative;
+  height: min(100%, 400px);
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  padding: 26px;
+  overflow: hidden;
+  border-radius: 20px;
+  color: var(--v-ink);
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgb(58 85 201 / 45%), transparent 60%),
+    linear-gradient(180deg, var(--v-bg-2), var(--v-bg));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%);
+}
+
+.ob-visual code {
+  background: none;
+  padding: 0;
+}
+
+/* Differences, shown quietly: the matching start and end are bright (they
+   are what people check), the differing middle is a muted red with a
+   fine dotted underline. No filled blocks. The cascade is colour only:
+   moving the runs would re-render the dots when the motion ends, and they
+   would jump. */
+.ob-visual .addr .same {
+  color: var(--v-ink);
+  font-weight: 600;
+  transition: color 500ms ease;
+}
+
+.ob-visual .addr .diff {
+  display: inline-block;
+  color: color-mix(in srgb, var(--v-look) 85%, transparent);
+  background: none;
+  font-weight: 400;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--v-look) 55%, transparent);
+  transition:
+    color 500ms ease,
+    text-decoration-color 500ms ease;
+}
+
+.ob-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.ob-foot .spacer {
+  flex: 1;
+}
+
+.ob-error {
+  color: var(--look);
+  font-size: 12.5px;
+}
+
+/* Continue, once a step is done: a slow, faint ring. */
+.btn.primary.ready {
+  animation: ready 2.2s ease-in-out infinite;
+}
+
+.btn.primary.ready:focus-visible {
+  outline: none;
+}
+
+@keyframes ready {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand) 22%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.primary.ready {
+    animation: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 30%, transparent);
+  }
+}
+
+.btn.big {
+  padding: 10px 20px;
+  font-size: 14.5px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.btn.ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.btn.ghost:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+}
+
+/* Step 1: hello */
+.ob-facts {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ob-facts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.ob-facts .icon {
+  color: var(--brand);
+}
+
+.ob-hello {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  width: 100%;
+}
+
+.ob-logo {
+  width: 92px;
+  height: 92px;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px -12px rgb(58 85 201 / 70%);
+}
+
+.ob-spec {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 4%);
+  box-shadow: inset 0 0 0 1px var(--v-line);
+}
+
+.ob-spec small {
+  color: var(--v-ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.ob-spec .addr {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+/* Before the comparison lands, both addresses are plain grey. */
+.ob-spec:not(.lit) .addr .same,
+.ob-spec:not(.lit) .addr .diff {
+  color: var(--v-ink-2);
+  font-weight: 400;
+  text-decoration-color: transparent;
+}
+
+.ob-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--v-ink-2);
+}
+
+.ob-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ob-legend span::before {
+  content: "";
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.ob-legend .same::before {
+  background: var(--v-ink);
+}
+
+.ob-legend .diff::before {
+  background: color-mix(in srgb, var(--v-look) 70%, transparent);
+}
+
+/* Step 2: how it speaks */
+.ob-bullet {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.ob-bullet .ic {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.ob-bullet.mine .ic {
+  color: var(--mine);
+  background: var(--mine-soft);
+}
+
+.ob-bullet.look .ic {
+  color: var(--look);
+  background: var(--look-soft);
+}
+
+.ob-bullet p {
+  margin: 2px 0 0;
+}
+
+.ob-how {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  align-content: space-between;
+}
+
+/* The real badge and lookalike window (alerts.ts), at their own sizes and
+   scaled down as a whole, so the picture is the app, only smaller. */
+.ob-badge {
+  justify-self: end;
+  width: 384px;
+  zoom: 0.74;
+  /* The badge follows the system theme, as the real one does; the panel
+     around it is always graphite. */
+  color-scheme: light dark;
+}
+
+.ob-look {
+  width: 600px;
+  zoom: 0.55;
+}
+
+/* A window: Windows 11's rounded corners and a deep shadow. */
+.ob-look .look-window,
+.sbx-look .look-window {
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 8%),
+    0 30px 60px -20px rgb(0 0 0 / 80%);
+}
+
+.ob-look .titlebar .tb-buttons {
+  pointer-events: none;
+}
+
+/* Step 3: clipboard mode */
+.ob-choices {
+  display: grid;
+  gap: 10px;
+}
+
+/* Choosing a card eases its colours over; the one let go eases back on
+   the same clock, so the two read as one change. */
+.ob-choices .ob-choice {
+  transition:
+    border-color 280ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 280ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ob-choices .ob-choice .ic {
+  transition:
+    background-color 280ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* `.choice` and `.toggle` are the same controls, used in Settings. */
+.ob-choice,
+.choice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  cursor: pointer;
+  transition:
+    border-color 160ms,
+    background 160ms,
+    box-shadow 160ms;
+}
+
+.ob-choice:hover,
+.choice:hover {
+  border-color: var(--line-strong);
+}
+
+.ob-choice[aria-pressed="true"],
+.choice[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+.ob-choice .ic,
+.choice .ic {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--bg-2);
+  color: var(--ink-2);
+  transition:
+    background 160ms,
+    color 160ms;
+}
+
+.ob-choice[aria-pressed="true"] .ic,
+.choice[aria-pressed="true"] .ic {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.ob-choice strong,
+.choice strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.ob-mode {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+  color: var(--v-ink-2);
+}
+
+.ob-mode p {
+  margin: 0;
+}
+
+.keys {
+  display: flex;
+  gap: 10px;
+}
+
+.keys kbd {
+  min-width: 64px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #2b3a4b, #223040);
+  color: var(--v-ink);
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 10%),
+    0 4px 0 #0c1218;
+}
+
+.clipwrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.clip {
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  border-radius: 26px;
+  background: #3a55c9;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    0 10px 24px -14px rgb(0 0 0 / 60%);
+}
+
+.clip-glyph {
+  display: grid;
+  place-items: center;
+}
+
+/* Step 4: first addresses */
+.ob-form {
+  display: grid;
+  gap: 8px;
+}
+
+.ob-form .row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ob-preview {
+  min-height: 20px;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 12px;
+}
+
+.ob-preview .chain {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.ob-preview .bad {
+  color: var(--look);
+}
+
+.ob-bookwrap,
+.ob-hosts {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* The book grows as you add to it, so it hangs from the top: centred, its
+   heading would climb with every name. Until then the empty list fills
+   the panel, a place waiting for names. */
+.ob-bookwrap {
+  align-self: stretch;
+  min-height: 0;
+}
+
+.ob-bookwrap .ob-book {
+  flex: 1;
+  min-height: 0;
+}
+
+.ob-book:has(> .empty-row) {
+  align-content: stretch;
+}
+
+/* The hosts are a fixed picture, shorter than the panel: centred, like the
+   other steps' pictures. */
+.ob-hosts {
+  align-self: center;
+}
+
+/* The title over a panel's list (the book, the hosts): bright, one step
+   above the rows, with the icon in the brand's light blue. */
+.ob-bookhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--v-ink);
+}
+
+.ob-bookhead svg {
+  color: #8aa4ff;
+}
+
+.ob-book,
+.ob-hosts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  overflow: auto;
+}
+
+/* The book list scrolls once it is long. A new entry slides in from
+   12px above; the padding gives that slide room inside the list (and the
+   negative margin keeps the list where it was), so no scrollbar flashes
+   while it moves. */
+.ob-book {
+  padding: 14px 2px;
+  margin: -14px -2px;
+  overflow-x: hidden;
+}
+
+.ob-book li,
+.ob-hosts li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 5%);
+  box-shadow: inset 0 0 0 1px var(--v-line);
+  font-size: 12.5px;
+}
+
+.ob-hosts li {
+  grid-template-columns: 110px 1fr;
+}
+
+.ob-book li code,
+.ob-hosts li code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--v-ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ob-book li small {
+  grid-column: 2 / -1;
+  color: var(--v-ink-2);
+}
+
+.ob-book li .ic {
+  display: grid;
+  color: var(--v-mine);
+}
+
+.ob-book li.empty-row {
+  display: grid;
+  grid-template-columns: auto;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 30px 12px;
+  text-align: center;
+  color: var(--v-ink-2);
+  /* Opaque enough to read over the panel's light. */
+  background: rgb(14 19 25 / 55%);
+  box-shadow: none;
+  outline: 1.5px dashed var(--v-line);
+  outline-offset: -1.5px;
+}
+
+.ob-book li.empty-row svg {
+  opacity: 0.7;
+}
+
+/* Step 5: preferences. The switches as one list with hairlines between
+   (as in Settings), so all four fit beside the picture. */
+.ob-toggles {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ob-toggles .ob-toggle {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 0;
+}
+
+.ob-toggles .ob-toggle + .ob-toggle {
+  border-top: 1px solid var(--line);
+}
+
+.ob-toggles .ob-toggle .ic {
+  width: 30px;
+  height: 30px;
+}
+
+.ob-toggles .ob-toggle .muted {
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+/* Step 5: preferences */
+.ob-toggle,
+.toggle {
+  transition: border-color 180ms ease, background 180ms ease;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.ob-toggle .ic,
+.toggle .ic {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--bg-2);
+  color: var(--ink-2);
+}
+
+.ob-toggle strong,
+.toggle strong {
+  display: block;
+}
+
+.ob-toggle input,
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background 200ms;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ob-toggle:has(input:checked) .switch,
+.toggle:has(input:checked) .switch {
+  background: var(--brand-strong);
+}
+
+.ob-toggle:has(input:checked) .switch::after,
+.toggle:has(input:checked) .switch::after {
+  transform: translateX(16px);
+}
+
+.ob-toggle:has(input:focus-visible),
+.toggle:has(input:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Step 6: done */
+.ob-try {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* The buttons and the answer to them: one group, held close. */
+.ob-trygroup {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.ob-copy .ob-try-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-height: 20px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.ob-try-hint svg {
+  flex: none;
+  color: var(--brand);
+}
+
+.ob-try-hint strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ob-try-hint code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* An aside, set apart from the task above it. */
+.ob-copy .ob-aside {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  max-width: 34em;
+}
+
+.ob-done {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* The same tile as the clipboard step, in the "yours" green. */
+.ob-done .seal {
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  border-radius: 26px;
+  background: #1f7a3a;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    0 10px 24px -14px rgb(0 0 0 / 60%);
+}
+
+/* Only a very short window may need to scroll the copy. Normally it must
+   not: elements entering from a few pixels below would briefly overflow
+   and flash a scrollbar. */
+@media (max-height: 560px) {
+  .ob-copy {
+    max-height: 100%;
+    overflow: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .ob-panel {
+    grid-template-columns: 1fr;
+  }
+  .ob-visual {
+    display: none;
+  }
+}
+
+/* ---- Immersive: no sidebar, the title bar dissolves, the page is lit ----
+   It follows the system theme like the rest of the window; only the
+   pictures (.ob-visual) stay dark. */
+
+body.immersive {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+body.immersive .titlebar {
+  background: transparent;
+  border-bottom-color: transparent;
+  position: relative;
+  z-index: 2;
+}
+
+/* The onboarding's stronger light, laid over the page's own: it fades out
+   as the window becomes the panel instead of switching off (main.css). */
+body.immersive #app::before {
+  opacity: 1;
+}
+
+.ob {
+  position: relative;
+  isolation: isolate;
+}
+
+/* ---- Try it yourself ---------------------------------------------------- */
+
+.sbx-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.sbx-tasks li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  opacity: 0.6;
+  transition:
+    opacity 250ms,
+    border-color 250ms,
+    background 250ms;
+}
+
+.sbx-tasks li.now {
+  opacity: 1;
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.sbx-tasks li.done {
+  opacity: 1;
+}
+
+.sbx-tasks strong {
+  display: block;
+}
+
+.sbx-tasks .muted {
+  font-size: 12.5px;
+}
+
+.sbx-tasks .mark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.sbx-tasks li.now .mark {
+  background: var(--brand);
+  color: var(--brand-ink);
+  box-shadow: none;
+}
+
+.sbx-tasks li.done .mark {
+  background: var(--mine);
+  color: light-dark(#ffffff, #0e1319);
+  box-shadow: none;
+}
+
+.sbx-finale {
+  color: var(--mine);
+  font-weight: 600;
+}
+
+.sbx {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  align-content: center;
+}
+
+.sbx-wallet {
+  border-radius: 16px;
+  background: #fff;
+  color: #16202a;
+  padding: 14px;
+  box-shadow: 0 24px 50px -20px rgb(0 0 0 / 70%);
+  transform-origin: 50% 40%;
+}
+
+.sbx-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 4px 10px;
+}
+
+.sbx-head .chips {
+  display: flex;
+  gap: 6px;
+}
+
+.sbx-head .meta-chip {
+  margin: 0;
+  background: #f4f6f9;
+  box-shadow: inset 0 0 0 1px #e3e8ee;
+  color: #4b5764;
+}
+
+/* A token's or network's mark in a chip: a small square tile, flat. */
+.meta-chip .chain-mark {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.meta-chip:has(.chain-mark) {
+  gap: 5px;
+  padding-left: 3px;
+}
+
+.sbx-wallet ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sbx-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 4px;
+  border-top: 1px solid #e3e8ee;
+}
+
+.sbx-dir {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eef1f5;
+  color: #4b5764;
+}
+
+.sbx-dir.in {
+  background: #fff3e6;
+  color: #b45309;
+}
+
+.sbx-main,
+.sbx-side {
+  display: grid;
+  font-size: 12.5px;
+  min-width: 0;
+}
+
+.sbx-main code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+  padding: 0;
+  font-size: 11.5px;
+  color: #4b5764;
+}
+
+.sbx-side {
+  justify-items: end;
+  white-space: nowrap;
+  color: #4b5764;
+  font-size: 11.5px;
+}
+
+.sbx-side b {
+  color: #16202a;
+  font-size: 12.5px;
+}
+
+.sbx-copy {
+  /* Icon only, fixed size: copying never moves the row. */
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #cfd6df;
+  border-radius: 8px;
+  background: #fff;
+  color: #4b5764;
+  cursor: pointer;
+  transition:
+    background 120ms,
+    border-color 120ms,
+    color 120ms;
+}
+
+.sbx-copy:hover {
+  background: #eef2ff;
+  border-color: #3a55c9;
+  color: #3a55c9;
+}
+
+.sbx-copy.copied {
+  background: #e7f4eb;
+  border-color: #1f7a3a;
+  color: #1f7a3a;
+}
+
+/* The real badge and lookalike window (alerts.ts), scaled down: the badge
+   in the corner, the window over the wallet. */
+.sbx-badge-slot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 384px;
+  zoom: 0.66;
+  /* It follows the system theme, as the real badge does. */
+  color-scheme: light dark;
+}
+
+.sbx-look {
+  position: absolute;
+  inset: 50% 0 auto;
+  translate: 0 -50%;
+  display: flex;
+  justify-content: center;
+}
+
+.sbx-look .look-window {
+  width: 600px;
+  zoom: 0.55;
+}
+
+/* ---- Keycaps, the shortcut list, the HUD and the "?" sheet -------------- */
+
+/* One grid for the whole list: the keys column is as wide as the longest
+   combination, and every row lines up with it (sections and rows are
+   subgrids). */
+.keys-list {
+  display: grid;
+  grid-template-columns: max-content 1fr auto;
+  align-content: start;
+  row-gap: 12px;
+}
+
+.keys-list section,
+.sheet-card section {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 1px;
+}
+
+/* Not the page sections' spacing: these groups sit close together. */
+.keys-list section + section,
+.sheet-card section + section {
+  margin-top: 4px;
+}
+
+.keys-list h3,
+.sheet-card h3 {
+  grid-column: 1 / -1;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin: 0 0 2px;
+}
+
+.keys-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: 16px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  transition: background 200ms;
+}
+
+.keys-row.flash {
+  background: var(--brand-soft);
+}
+
+.keys-row.flash kbd {
+  background: var(--brand);
+  color: var(--brand-ink);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--brand) 50%, #000);
+  transform: translateY(1px);
+}
+
+.keys-row .tick {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.keys-row.done .tick {
+  background: var(--mine);
+  color: light-dark(#ffffff, #0e1319);
+  box-shadow: none;
+}
+
+.keys-count {
+  font-size: 12.5px;
+  justify-self: start;
+}
+
+/* Keys and their name sit in the middle. The demo row below opens only
+   while a demo is showing, and the group glides up to make room. */
+.hud {
+  display: grid;
+  grid-template-rows: auto auto 0px;
+  justify-items: center;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: grid-template-rows 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hud:has(.hud-demo:not(:empty)) {
+  grid-template-rows: auto auto 166px;
+}
+
+.hud-caps {
+  margin-bottom: 22px;
+}
+
+/* No keys yet: the hint alone sits in the middle (half the keys' row
+   above it), and slides down into place when the first key appears. */
+.hud-slot {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hud:has(.hud-caps:empty) .hud-slot {
+  transform: translateY(-51px);
+}
+
+.hud-caps {
+  display: flex;
+  gap: 10px;
+  min-height: 80px;
+  align-items: flex-start;
+}
+
+.hud-caps kbd {
+  min-width: 72px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2b3a4b, #223040);
+  color: var(--v-ink);
+  font-family: var(--font-ui);
+  font-size: 24px;
+  font-weight: 650;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    0 5px 0 #0c1218;
+  transition:
+    transform 70ms ease-out,
+    box-shadow 70ms ease-out,
+    background 120ms;
+}
+
+.hud-caps.many kbd {
+  min-width: 58px;
+  padding: 14px 15px;
+  font-size: 20px;
+}
+
+/* Held: the key sits down onto its base. */
+.hud-caps kbd.down {
+  transform: translateY(4px);
+  background: linear-gradient(180deg, #314256, #26364a);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    0 1px 0 #0c1218;
+}
+
+.hud-slot {
+  min-height: 30px;
+  margin: 0;
+}
+
+.hud-slot strong {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.hud-slot .hint {
+  color: var(--v-ink-2);
+}
+
+.keys-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.keys-hint:hover {
+  color: var(--brand);
+}
+
+.keys-hint kbd {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  /* A plain shade, no blur: blurring the whole window again on every frame
+     of the fade made sheets stutter in WebView2. */
+  background: rgb(10 14 20 / 62%);
+}
+
+.sheet-overlay > .sheet-card {
+  will-change: transform, opacity;
+}
+
+.sheet-card {
+  grid-template-columns: max-content 1fr;
+  align-content: start;
+  width: min(480px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  display: grid;
+  gap: 14px;
+  padding: 22px 22px 18px;
+  border-radius: 16px;
+  background: var(--surface-card);
+  box-shadow: var(--elev-2);
+}
+
+.sheet-card > h2,
+.sheet-card > p {
+  grid-column: 1 / -1;
+}
+
+.sheet-card h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.sheet-card p {
+  margin: 0;
+}
+
+/* ---- Intro: the first two seconds -------------------------------------- */
+
+.intro {
+  position: fixed;
+  inset: 38px 0 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  cursor: default;
+}
+
+.intro-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.intro-markwrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+}
+
+.intro-mark {
+  overflow: visible;
+}
+
+.intro-mark rect,
+.intro-mark circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Alone on screen at first, so in the middle of the window (the stage is
+   centred), not at the height of the mark that replaces it. */
+.intro-address {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+.intro-address span {
+  display: inline-block;
+  min-width: 0.62em;
+  text-align: center;
+}
+
+.intro-glow {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  width: 320px;
+  height: 320px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(58 85 201 / 28%), transparent 65%);
+  pointer-events: none;
+}
+
+.intro-word {
+  display: flex;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.intro-word span {
+  display: inline-block;
+}
+
+.intro-tagline {
+  margin: -10px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.ob-toggle:hover,
+.toggle:hover {
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+
+/* ---- Shortcut demos under the keys -------------------------------------- */
+
+.hud-demo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding-top: 16px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.hud-demo > * {
+  width: min(280px, 100%);
+}
+
+/* The real badge and lookalike window (alerts.ts), scaled to the stage. */
+.hud-demo > .hud-badge {
+  width: 384px;
+  zoom: 0.72;
+  color-scheme: light dark;
+}
+
+.hud-demo > .hud-look {
+  width: 600px;
+  zoom: 0.42;
+}
+
+.hud-demo > .hud-details {
+  width: 600px;
+  zoom: 0.4;
+}
+
+/* A window is taller than the other scenes: it may use the panel's room
+   below the stage rather than be cut off. */
+.hud-demo:has(> .hud-details, > .hud-look) {
+  overflow: visible;
+}
+
+.hud-details .details-window,
+.hud-look .look-window {
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 8%),
+    0 30px 60px -20px rgb(0 0 0 / 80%);
+}
+
+/* The key pressing the button: it lights as under a finger. */
+.hud-look .actions .primary.pressed {
+  filter: brightness(1.18);
+}
+
+.hud-look .actions .dismiss.pressed {
+  color: var(--ink);
+}
+
+.mini-look {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--v-bg);
+  border-top: 3px solid var(--v-look);
+  box-shadow: 0 16px 32px -16px rgb(0 0 0 / 70%);
+  font-size: 12px;
+}
+
+.mini-look .top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--v-ink);
+}
+
+.mini-look .top .icon {
+  color: var(--v-look);
+}
+
+.mini-look code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--v-ink-2);
+  background: none;
+  padding: 0;
+}
+
+.mini-look mark {
+  background: var(--v-look-soft);
+  color: var(--v-look);
+}
+
+/* The details window in miniature: blue edge, not red. */
+.mini-details {
+  border-top-color: #8aa4ff;
+}
+
+.mini-details .top .icon {
+  color: #8aa4ff;
+}
+
+.mini-look .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mini-fix {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: #3a55c9;
+  color: #fff;
+  font-weight: 600;
+  font-size: 11.5px;
+  transition: background 150ms;
+}
+
+.mini-fix.pressed {
+  background: #5570e0;
+}
+
+.mini-link {
+  color: var(--v-ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 11.5px;
+}
+
+.mini-link.pressed {
+  color: var(--v-ink);
+}
+
+.mini-note {
+  margin: 0;
+  text-align: center;
+  color: var(--v-ink-2);
+}
+
+.mini-nav {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.mini-nav li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  color: var(--v-ink-2);
+  transition: color 200ms;
+}
+
+.mini-nav li.on {
+  color: var(--v-ink);
+}
+
+.mini-nav kbd {
+  min-width: 16px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  text-align: center;
+  color: var(--v-ink-2);
+}
+
+.mini-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  border-radius: 7px;
+  background: rgb(138 164 255 / 16%);
+}
+
+.mini-form,
+.mini-search {
+  display: grid;
+  gap: 6px;
+}
+
+.mini-form small {
+  color: var(--v-ink-2);
+  font-size: 11px;
+}
+
+.mini-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--v-line);
+  background: rgb(255 255 255 / 3%);
+  color: var(--v-ink);
+  font-size: 12px;
+}
+
+.mini-field.focus {
+  border-color: #8aa4ff;
+  box-shadow: inset 0 0 0 1px #8aa4ff;
+}
+
+.mini-field .ph {
+  color: var(--v-ink-2);
+  opacity: 0.7;
+}
+
+.caret {
+  width: 1px;
+  height: 14px;
+  background: var(--v-ink);
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.mini-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.mini-results li {
+  overflow: hidden;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--v-ink);
+}
+
+.mini-sheet {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--v-bg);
+  box-shadow:
+    0 0 0 1px var(--v-line),
+    0 16px 32px -16px rgb(0 0 0 / 70%);
+  font-size: 12px;
+}
+
+.mini-sheet div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--v-ink-2);
+}
+
+.mini-sheet .keycaps kbd {
+  font-size: 10px;
+  padding: 1px 5px;
+  min-width: 0;
+}
+
+/* Preferences: the folder once, then compact rows (files, or hosts). */
+.ob-home {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--v-ink-2);
+}
+
+.ob-hosts ul.ob-files {
+  display: grid;
+  gap: 0;
+  overflow: visible;
+  border-radius: 12px;
+  background: rgb(14 19 25 / 45%);
+  box-shadow: inset 0 0 0 1px var(--v-line);
+}
+
+.ob-hosts .ob-files li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 12.5px;
+}
+
+.ob-hosts .ob-files li + li {
+  border-top: 1px solid var(--v-line);
+}
+
+.ob-hosts .ob-files li span {
+  color: var(--v-ink-2);
+}
+
+/* Hosts: each network's mark, then its name with a note, and the host it
+   asks under them. Long hosts shorten; the full name is in the tooltip. */
+.ob-hosts .ob-hostlist li {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.ob-hostlist .net {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ob-hostlist .name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* Under the title, each row has three levels: the network (bright), the
+   host it asks (mono, a step down) and a note (smallest, dimmest); the
+   line under the list is quieter still. */
+.ob-hostlist b {
+  color: var(--v-ink);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.ob-hosts .ob-hostlist .note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+  color: color-mix(in srgb, var(--v-ink-2) 80%, transparent);
+}
+
+.ob-hosts .ob-hostlist li code {
+  font-size: 12px;
+  color: color-mix(in srgb, var(--v-ink) 72%, transparent);
+}
+
+/* One line under the list: what leaves the computer, or that nothing does. */
+.ob-hosts-foot {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 2px 2px 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--v-ink-2) 85%, transparent);
+}
+
+.ob-hosts-foot svg {
+  flex: none;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
+/* The network marks themselves (chainMarks.ts) are styled in base.css. */
+.ob-hosts .chain-mark {
+  border-radius: 9px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    inset 0 0 0 1px rgb(255 255 255 / 8%),
+    0 4px 10px -4px rgb(0 0 0 / 60%);
+}

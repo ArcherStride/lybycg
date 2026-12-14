@@ -1,0 +1,28 @@
+/* 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh */
+@import "./base.css";
+@import "./badgeCard.css";
+
+/* The badge window is transparent; the card leaves room for its shadow.
+   It shares nothing with the lookalike window: different place (corner vs
+   centre), shape (small card vs window), motion (soft rise vs drop-in) and
+   colour (state accent vs red). */
+
+html,
+body {
+  background: transparent;
+  overflow: hidden;
+  height: 100%;
+  user-select: none;
+}
+
+/* The window's own card: anchored to the bottom (the window is tall enough
+   for an on-chain line, and the space above stays transparent when there is
+   none), hidden until the entrance runs (see badge.ts). */
+#badge {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
