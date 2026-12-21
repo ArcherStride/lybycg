@@ -43,7 +43,7 @@ tauri-plugin-updater = "2"
 [target."cfg(windows)".dependencies]
 clipboard-win = { version = "5", features = ["monitor"] }
 winreg = "0.56.0"
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
   "Win32_Foundation",
   "Win32_Graphics_Dwm",
   "Win32_UI_Input_KeyboardAndMouse",
